@@ -75,6 +75,23 @@ body.hasnav main{padding-bottom:84px!important}
 }</style>
 </body>''')
 
+# 8) Am Handy: Kopfzeile (Name, Schriftgröße, Hilfe) wandert ins Menü „Mehr“, Begrüßung auf „Heute“ klein
+rep("""  let h = '<h1 class="dhead">Mehr</h1><div class="card">' +""", """  let fsv = 'm'; try { fsv = localStorage.getItem('pc_pack_fs') || 'm'; } catch(e){}
+  let h = '<h1 class="dhead">Mehr</h1><div class="card mehr-me">' + rowLink('name', '', 'Name: ' + esc(S.name || '–'), 'Tippen zum Ändern') +
+    '<div class="fsrow"><span>Schriftgröße</span><span class="fs fsm" role="group" aria-label="Schriftgröße">' + ['s','m','l'].map(k => '<button data-fs="' + k + '" class="' + (k === fsv ? 'on' : '') + '" aria-label="Schrift ' + ({s:'klein',m:'mittel',l:'groß'})[k] + '">A</button>').join('') + '</span></div></div><div class="card" style="margin-top:12px">' +""")
+rep('</body>', '''<style>.mehr-me{display:none}
+.fsrow{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);font-weight:600}
+.fsm{position:static!important;opacity:1!important;margin:0!important;box-shadow:none!important}
+.fsm button{height:34px!important;padding:0 14px!important}
+@media (max-width:600px){
+.top{display:none!important}
+.mehr-me{display:block}
+.hlogo{display:none!important}
+.dhead{font-size:21px!important;margin:4px 0 2px!important}
+.dhead + .lead{margin:0 0 10px!important;font-size:13px!important}
+}</style>
+</body>''')
+
 # Ersatzzahlen für Regeln aus dem Code nehmen (Werte kommen aus Shopify)
 h = re.sub(r"SET\.(wpEuro|wpTeile|wpPos|stdG|kpEuro|paketEuro|paketG|stdLabels|stdMix|stdKL|kompaktTeile|dickeAb|bundMax) \|\| [0-9.]+", r"SET.\1 || 0", h)
 assert 'window.claude' not in h, 'window.claude noch drin'
