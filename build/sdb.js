@@ -144,6 +144,8 @@ const SDB = (() => {
 })();
 async function adminCall(query, variables){ return SDB.api(query, variables); }
 /* Links in den Shopify-Admin aus der eingebetteten App heraus im Admin öffnen */
-function adminHref(u){ const m = /^https:\/\/admin\.shopify\.com\/store\/[^/]+\/(.*)$/.exec(String(u || '')); return m ? 'shopify://admin/' + m[1] : ''; }
+/* 2.12.: In der Shopify-App am Handy die neue Schreibweise shopify:admin/… nehmen, damit z. B. easyDHL in der App selbst aufgeht statt im Browserfenster */
+function shopMobile(){ try { return !!(window.shopify && shopify.environment && shopify.environment.mobile); } catch(e){ return false; } }
+function adminHref(u){ const m = /^https:\/\/admin\.shopify\.com\/store\/[^/]+\/(.*)$/.exec(String(u || '')); return m ? (shopMobile() ? 'shopify:admin/' : 'shopify://admin/') + m[1] : ''; }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const s = adminHref(a.getAttribute('href')); if (!s) return; e.preventDefault(); e.stopPropagation(); window.open(s, '_top'); }, true);
 { const wo = window.open.bind(window); window.open = (u, t, f) => { const s = adminHref(u); return s ? wo(s, '_top') : wo(u, t, f); }; }
