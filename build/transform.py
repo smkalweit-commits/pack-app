@@ -67,10 +67,10 @@ body.hasnav main{padding-bottom:84px!important}
 .nav{margin-bottom:4px!important}.nav .arr,.nav button{min-height:40px!important}
 .head{margin-bottom:8px!important}h1{margin-bottom:6px!important}
 .dhead{margin:2px 0 10px!important}
-.bn{padding:2px 4px max(4px,calc(env(safe-area-inset-bottom) - 44px))!important}
+.bn{padding:2px 4px max(4px,calc(env(safe-area-inset-bottom) - 68px))!important}
 .bn button{min-height:40px!important;gap:0!important;font-size:11px!important}
 .bn button span{height:24px!important}
-.bar{padding-top:8px!important;padding-bottom:max(6px,calc(env(safe-area-inset-bottom) - 44px))!important}
+.bar{padding-top:8px!important;padding-bottom:max(6px,calc(env(safe-area-inset-bottom) - 68px))!important}
 .bar .sb{min-height:50px!important}
 }</style>
 </body>''')
