@@ -1,0 +1,17 @@
+# Shopify-App „Pack-App“ (nur für den Shop von Paul & Clara)
+client_id = "94c42ea6e577af0ae6f920286657563a"
+name = "Pack-App"
+application_url = "https://smkalweit-commits.github.io/pack-app/"
+embedded = true
+
+[access_scopes]
+scopes = "read_orders,write_orders,read_products,read_customers,write_customers,read_inventory,write_inventory,read_locations,read_metaobjects,write_metaobjects,read_metaobject_definitions,write_metaobject_definitions"
+
+[access.admin]
+embedded_app_direct_api_access = true
+
+[auth]
+redirect_urls = [ "https://smkalweit-commits.github.io/pack-app/" ]
+
+[webhooks]
+api_version = "2026-10"
