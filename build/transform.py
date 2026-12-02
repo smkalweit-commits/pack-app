@@ -89,6 +89,8 @@ rep('</body>', '''<style>.mehr-me{display:none}
 .hlogo{display:none!important}
 .dhead{font-size:21px!important;margin:4px 0 2px!important}
 .dhead + .lead{margin:0 0 10px!important;font-size:13px!important}
+.bar:has(.sent){position:static!important;margin:14px 0 0!important;border-radius:22px!important;padding:12px!important;box-shadow:var(--pc-shadow)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+main:has(.bar .sent){padding-bottom:16px!important}
 }</style>
 </body>''')
 
