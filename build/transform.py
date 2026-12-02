@@ -56,6 +56,25 @@ rep("""  const C = window.claude;
   catch(e){ S.err = errText(e); render(); return; }""")
 rep('/* ---------- Start ---------- */', sdb + '\n/* ---------- Start ---------- */')
 
+# 7) Kompakte Ansicht am Handy: Shopify legt oben und unten eigene Leisten um die App.
+#    Weniger Abstand, Tippflächen bleiben mindestens 40 px hoch. Steht am Ende, damit es Vorrang hat.
+rep('</body>', '''<style>@media (max-width:600px){
+main{padding-top:6px!important;padding-bottom:84px!important}
+body.hasnav main{padding-bottom:84px!important}
+.top{min-height:40px!important;padding-block:2px!important}
+.top button,.top .pill,.top .ico{min-height:36px!important;padding-block:4px!important}
+.back{min-height:40px!important;margin-bottom:6px!important;padding-block:4px!important}
+.nav{margin-bottom:4px!important}.nav .arr,.nav button{min-height:40px!important}
+.head{margin-bottom:8px!important}h1{margin-bottom:6px!important}
+.dhead{margin:2px 0 10px!important}
+.bn{padding:2px 4px max(4px,calc(env(safe-area-inset-bottom) - 44px))!important}
+.bn button{min-height:40px!important;gap:0!important;font-size:11px!important}
+.bn button span{height:24px!important}
+.bar{padding-top:8px!important;padding-bottom:max(6px,calc(env(safe-area-inset-bottom) - 44px))!important}
+.bar .sb{min-height:50px!important}
+}</style>
+</body>''')
+
 # Ersatzzahlen für Regeln aus dem Code nehmen (Werte kommen aus Shopify)
 h = re.sub(r"SET\.(wpEuro|wpTeile|wpPos|stdG|kpEuro|paketEuro|paketG|stdLabels|stdMix|stdKL|kompaktTeile|dickeAb|bundMax) \|\| [0-9.]+", r"SET.\1 || 0", h)
 assert 'window.claude' not in h, 'window.claude noch drin'
